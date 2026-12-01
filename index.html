@@ -277,6 +277,32 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
 @media (max-width: 520px) { .rice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* v1.7 / v1.8 */
+.imp-row { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) minmax(0, 1fr); gap: 8px; align-items: end; }
+.imp-row label { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.imp-row input, .imp-row select { font: inherit; font-size: .95rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; min-width: 0; }
+.imp-out { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .95rem; }
+.imp-out .up { color: var(--dlv); font-weight: 600; }
+.imp-out .down { color: var(--bug); font-weight: 600; }
+.imp-out .flat { color: var(--muted); font-weight: 600; }
+.wire { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 360px; font-family: var(--font-body); }
+.wire .wt { font-weight: 700; font-size: 1.05rem; }
+.wire .wbox { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: .9rem; }
+.wire .wlab { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.wire .wopt { display: flex; gap: 8px; align-items: center; font-size: .92rem; }
+.wire .wopt i { width: 12px; height: 12px; border: 1.5px solid var(--muted); border-radius: 50%; display: inline-block; flex: none; }
+.wire .wopt i.on { background: var(--fg); border-color: var(--fg); }
+.wire .wbtn { background: var(--fg); color: var(--bg); text-align: center; border-radius: 8px; padding: 10px; font-weight: 600; }
+.wire .wfiles { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+.aiscreen { background: var(--sunk); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.aiscreen .t { font-weight: 700; }
+.aiscreen .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.aiscreen .btns span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: .88rem; background: var(--surface); }
+.aiscreen .btns span.pri { border-color: var(--fg); font-weight: 600; }
+.fi-ans { font-size: .88rem; color: var(--muted); padding-inline-start: 30px; }
+.fi-ans b.ok { color: var(--dlv); } .fi-ans b.no { color: var(--bug); }
+@media (max-width: 520px) { .imp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .imp-row label:first-child { grid-column: 1 / -1; } }
 </style>
 <script>window.goatcounter = { path: function () { return location.pathname } };</script>
 <script data-goatcounter="https://hatem-ghazy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -287,9 +313,9 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
 
   <header>
     <div class="control">
-      <span class="stamp">v1.6</span>
+      <span class="stamp">v1.8</span>
       <span class="tag">الموسم الأول</span>
-      <span class="tag"><span class="en">Sprint 1</span> · الأزمة</span>
+      <span class="tag"><span class="en">Sprint 2</span> · مراجعة التصميم</span>
     </div>
     <h1>دليل الـ <span class="en">PO</span> في <span class="en">Akl</span></h1>
     <p class="lede">من اليوم أنت الـ <span class="en">Product Owner</span> لتطبيق Akl، تطبيق توصيل طعام في السعودية. كل حلقة على LinkedIn تضيف هنا تمريناً أو قالباً جديداً، وتقدّمك يُحفظ تلقائياً، ويمكنك أخذه معك إلى أي جهاز عبر <a href="#save">رابط تقدّمك</a>.</p>
@@ -297,9 +323,9 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
 
   <div class="new" role="note">
     <span class="dot" aria-hidden="true"></span>
-    <strong>جديد في v1.6: حاسبة <span class="en">RICE</span>، مخطط سعة الـ <span class="en">sprint</span>، وكارت القرار</strong>
-    <span>الدفع بالكارت بيفشل 20% في نص الـ <span class="en">sprint</span>. احسبها بالأرقام قبل ما تقرّر. <a href="#rice">ابدأ التمرين</a></span>
-    <span>ولو فاتتك: <a href="#aistory">v1.5 الـ <span class="en">Story</span> مع الـ <span class="en">AI</span></a>، و<a href="#story">v1.4 تشريح الـ <span class="en">User Story</span></a>.</span>
+    <strong>جديد في v1.8: مراجعة التصميم بإطار <span class="en">SURE</span>، وتمرين «لاقي المشاكل»</strong>
+    <span>الـ <span class="en">wireframe</span> شكله نضيف، وفيه 4 مشاكل. كام واحدة شايف؟ <a href="#sure">ابدأ التمرين</a></span>
+    <span>ومعاه v1.7: <a href="#rice">إجابة قرار الأزمة</a>، و<a href="#after">سجل القرارات، رسالة الأزمة، متتبع الأثر وقالب الـ <span class="en">Retro</span></a>.</span>
   </div>
 
   <div class="restored" id="restoredNote" role="status" hidden>تم استرجاع تقدّمك من الرابط. أكمل من حيث توقفت.</div>
@@ -653,7 +679,16 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
     <label class="field">دافع عن اختيارك في 3 سطور
       <textarea id="dec1why" rows="4" data-keep placeholder="إيه الرقم اللي بتستند عليه؟ مين هيدفع تمن اختيارك؟ وهتقول إيه للـ CEO؟"></textarea>
     </label>
-    <p class="soon">🔒 إجابتنا تفتح هنا الأحد 29 نوفمبر مع v1.7. لحد ساعتها، جرّب الحاسبتين تحت وشوف الأرقام بتقول إيه.</p>
+    <button type="button" class="primary" data-reveal="dec1ans">اعرض إجابتنا</button>
+    <div class="reveal" id="dec1ans" hidden>
+      <span class="eyebrow">إجابتنا · v1.7</span>
+      <h3>1) نصلح الـ <span class="en">API</span> ونأجل <span class="en">Saved Payments</span></h3>
+      <p>العميل اللي الدفع فشل معاه بيمشي، وغالباً مش بيرجع. إنما مفيش عميل بيمشي عشان مش لاقي <span class="en">Saved Payments</span>. الإصلاح بيوقف خسارة بتحصل كل ساعة، والميزة بتريّح ناس هم أصلاً بيكمّلوا طلبهم.</p>
+      <div class="callout"><b>والأرقام بتقول كده.</b> افتح مخطط السعة تحت: <span class="en">developer</span> واحد × 4 أيام × 80% = 3.2 يوم متاح، والشغل كله 5.5 يوم. مفيش مكان للاتنين.</div>
+      <div class="callout"><b>ليه مش <span class="en">overtime</span>؟</b> بتراهن على الشخص الوحيد اللي يعرف كود الدفع وهو مرهق. وغلطة واحدة في كود الدفع أغلى من أسبوع تأخير في ميزة.</div>
+      <div class="callout"><b>وليه مش <span class="en">developer</span> من فريق تاني؟</b> هياخد وقت يفهم الكود، والـ <span class="en">developer</span> الأصلي هيوقف شغله عشان يشرحله ويراجع وراه. في <span class="en">sprint</span> فاضل فيه 4 أيام، ده بيبطّأ مش بيسرّع.</div>
+      <div class="callout"><b>والـ <span class="en">CEO</span>؟</b> رسالة قصيرة قبل الـ <span class="en">standup</span>: إيه اللي حصل بالرقم، بنعمل إيه وإمتى، وإيه اللي اتأجل ولإمتى. القالب في التمرين اللي بعده.</div>
+    </div>
 
     <h3>2) حاسبة <span class="en">RICE</span></h3>
     <p class="mono" dir="ltr" style="text-align:left">RICE = Reach × Impact × Confidence ÷ Effort</p>
@@ -724,9 +759,183 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
     <a class="savelink" href="#save" data-save>احفظ تقدّمي وأكمل من جهاز آخر</a>
   </section>
 
+  <section id="after" aria-labelledby="ex9">
+    <div>
+      <span class="eyebrow">تمرين 1.4 · v1.7</span>
+      <h2 id="ex9">بعد القرار: سجّله، بلّغ بيه، وقيس أثره</h2>
+    </div>
+    <p class="muted">القرار نص الشغل. النص التاني: تكتبه عشان محدش يسأل بعد شهر «مين قرر ده وليه؟»، وتبلّغ بيه قبل ما حد يتفاجئ، وتقيس هل فرق فعلاً.</p>
+
+    <h3>1) سجل القرارات</h3>
+    <p class="muted">سطر لكل قرار مهم في الـ <span class="en">Confluence</span> أو الـ <span class="en">Jira</span>. بالإنجليزي زي ما بيتكتب في الشغل.</p>
+    <div class="builder" dir="ltr">
+      <label>Date<input id="dlDate" data-keep value="Sprint 1, Day 6"></label>
+      <label>Decision<input id="dlDec" data-keep value="Fix the payment gateway API now. Move Saved Payments to Sprint 2."></label>
+      <label>Context<input id="dlCtx" data-keep value="The gateway changed its API without notice. 20% of card payments are failing."></label>
+      <label>Options rejected<input id="dlAlt" data-keep value="Overtime (burnout risk on our only payment developer). Borrowing a developer (onboarding eats the days we don't have)."></label>
+      <label>Decided by<input id="dlWho" data-keep value="PO + Tech Lead"></label>
+      <label>Informed<input id="dlInf" data-keep value="CEO (before standup), Support Lead"></label>
+    </div>
+    <pre class="prompt" id="dlOut" dir="ltr"></pre>
+    <button type="button" class="primary" id="dlCopy">انسخ السجل</button>
+
+    <h3>2) رسالة الأزمة</h3>
+    <p class="muted">3 سطور، قبل ما حد يسأل. من غير اعتذار طويل، ومن غير تفاصيل تقنية.</p>
+    <div class="builder">
+      <label>1) إيه اللي حصل، بالرقم<textarea id="imWhat" data-keep rows="2">الدفع بالكارت بيفشل في 20% من العمليات، بسبب تغيير من بوابة الدفع</textarea></label>
+      <label>2) بنعمل إيه، وإمتى يخلص<textarea id="imFix" data-keep rows="2">بنصلحه دلوقتي، وهيخلص خلال يومين</textarea></label>
+      <label>3) إيه اللي اتأجل، ولإمتى<textarea id="imMove" data-keep rows="2">ميزة Saved Payments هتنزل في الـ sprint الجاي</textarea></label>
+    </div>
+    <p class="ps-out" id="imOut"></p>
+    <button type="button" class="primary" id="imCopy">انسخ الرسالة</button>
+
+    <h3>3) متتبع الأثر</h3>
+    <p class="muted">«خلّصنا 5 <span class="en">stories</span>» مش إنجاز. الإنجاز رقم في المنتج اتحرك. حط الرقم قبل الـ <span class="en">sprint</span> وبعده.</p>
+    <div class="tally">
+      <div class="imp-row"><label>الرقم<input id="it1n" data-keep value="نسبة ترك السلة (%)"></label><label>قبل<input type="number" id="it1b" data-keep value="38"></label><label>بعد<input type="number" id="it1a" data-keep value="24"></label><label>الأحسن<select id="it1d" data-keep><option value="down" selected>يقل</option><option value="up">يزيد</option></select></label></div>
+      <div class="imp-row"><label>الرقم<input id="it2n" data-keep value="الأوردرات في اليوم"></label><label>قبل<input type="number" id="it2b" data-keep value="8200"></label><label>بعد<input type="number" id="it2a" data-keep value="9800"></label><label>الأحسن<select id="it2d" data-keep><option value="down">يقل</option><option value="up" selected>يزيد</option></select></label></div>
+      <div class="imp-row"><label>الرقم<input id="it3n" data-keep value="تذاكر الدعم في اليوم"></label><label>قبل<input type="number" id="it3b" data-keep value="195"></label><label>بعد<input type="number" id="it3a" data-keep value="110"></label><label>الأحسن<select id="it3d" data-keep><option value="down" selected>يقل</option><option value="up">يزيد</option></select></label></div>
+      <div class="imp-row"><label>الرقم<input id="it4n" data-keep value="وقت التوصيل (دقيقة)"></label><label>قبل<input type="number" id="it4b" data-keep value="48"></label><label>بعد<input type="number" id="it4a" data-keep value="46"></label><label>الأحسن<select id="it4d" data-keep><option value="down" selected>يقل</option><option value="up">يزيد</option></select></label></div>
+      <ul class="imp-out" id="itOut"></ul>
+      <p id="itNote" style="font-size:.95rem"></p>
+    </div>
+    <p class="muted" style="font-size:.88rem">الأرقام من المحاكاة. وقت التوصيل مااتحركش تقريباً، وده طبيعي: الـ <span class="en">sprint</span> ماكانش عنه أصلاً. لو الرقم اللي مااتحركش هو هدف الـ <span class="en">sprint</span>، ده أهم من أي <span class="en">story</span> اتقفلت.</p>
+
+    <h3>4) قالب الـ <span class="en">Retro</span></h3>
+    <div class="builder">
+      <label>إيه اللي مشي كويس؟<textarea id="rtGood" data-keep rows="3">الـ acceptance criteria كانت واضحة، والـ developers ماسألوش كل شوية.
+قرار الإصلاح اتاخد بسرعة، ومن غير overtime.</textarea></label>
+      <label>إيه اللي ماشيش كويس؟<textarea id="rtBad" data-keep rows="3">تغيير الـ API فاجئنا، ومكانش عندنا أي تنبيه.
+الـ standup زاد عن 15 دقيقة 3 مرات.</textarea></label>
+      <label>هنغيّر إيه؟ (مين، وإمتى)<textarea id="rtAct" data-keep rows="3">تنبيه أوتوماتيك لأي تغيير في بوابة الدفع: الـ Backend، يوم 3 في Sprint 2.
+تايمر 15 دقيقة للـ standup: الـ PO، من بكرة.</textarea></label>
+    </div>
+    <pre class="prompt" id="rtOut"></pre>
+    <button type="button" class="primary" id="rtCopy">انسخ الـ Retro</button>
+    <p class="muted" style="font-size:.88rem">أي <span class="en">action item</span> من غير اسم وتاريخ هيتنسى. ولو عندك أكتر من 3، اختار أهم 3 بس.</p>
+    <a class="savelink" href="#save" data-save>احفظ تقدّمي وأكمل من جهاز آخر</a>
+  </section>
+
+  <section id="sure" aria-labelledby="ex10">
+    <div>
+      <span class="eyebrow">تمرين 2.1 · v1.8</span>
+      <h2 id="ex10">مراجعة التصميم بإطار <span class="en">SURE</span></h2>
+    </div>
+    <p class="muted">الـ <span class="en">designer</span> بعتت <span class="en">wireframe</span> للـ <span class="en">checkout</span> الجديد، ومستنية رأيك قبل ما تبدأ الـ <span class="en">high-fidelity</span>. شكله نضيف. بس قبل ما تقول «تمام»، دوّر على اللي مش موجود.</p>
+
+    <h3>1) الـ <span class="en">wireframe</span></h3>
+    <div class="wire" dir="ltr" lang="en" role="img" aria-label="Checkout wireframe: saved address, four payment options, a promo code field with no Apply button, the total and a Place order button. Screens in the file: Checkout and Order confirmed only.">
+      <span class="wt">Checkout</span>
+      <span class="wlab">Deliver to</span>
+      <div class="wbox">Home · Al Olaya, Riyadh <span style="float:right;color:var(--muted)">Change</span></div>
+      <span class="wlab">Pay with</span>
+      <div class="wopt"><i class="on"></i>Card •••• 4242</div>
+      <div class="wopt"><i></i>STC Pay</div>
+      <div class="wopt"><i></i>Apple Pay</div>
+      <div class="wopt"><i></i>Cash on delivery</div>
+      <span class="wlab">Promo code</span>
+      <div class="wbox" style="color:var(--muted)">Enter code</div>
+      <div style="display:flex;justify-content:space-between;font-weight:600"><span>Total</span><span>86.00 SAR</span></div>
+      <div class="wbtn">Place order</div>
+      <div class="wfiles">Screens in this file: 1 Checkout · 2 Order confirmed</div>
+    </div>
+
+    <h3>2) لاقي المشاكل</h3>
+    <p class="muted">علّم اللي شايفه مشكلة لازم ترجع بيها للـ <span class="en">designer</span>. فيه 4 مشاكل حقيقية من 8.</p>
+    <div class="tally">
+      <div class="checks" id="fiList">
+        <label><input type="checkbox" id="fi1" data-keep> <span>مفيش شاشة لما الدفع يفشل</span></label>
+        <div class="fi-ans" id="fi1a" hidden></div>
+        <label><input type="checkbox" id="fi2" data-keep> <span>زرار <span class="en">Place order</span> واضح ومكانه آخر الشاشة</span></label>
+        <div class="fi-ans" id="fi2a" hidden></div>
+        <label><input type="checkbox" id="fi3" data-keep> <span>خانة الـ <span class="en">promo code</span> مفيش جنبها زرار <span class="en">Apply</span></span></label>
+        <div class="fi-ans" id="fi3a" hidden></div>
+        <label><input type="checkbox" id="fi4" data-keep> <span>العنوان المحفوظ ظاهر، وجنبه <span class="en">Change</span></span></label>
+        <div class="fi-ans" id="fi4a" hidden></div>
+        <label><input type="checkbox" id="fi5" data-keep> <span>مفيش رسالة <span class="en">«Tap to install»</span> تحت <span class="en">STC Pay</span> لو التطبيق مش متسطّب</span></label>
+        <div class="fi-ans" id="fi5a" hidden></div>
+        <label><input type="checkbox" id="fi6" data-keep> <span>وسائل الدفع الأربعة ظاهرة مرة واحدة</span></label>
+        <div class="fi-ans" id="fi6a" hidden></div>
+        <label><input type="checkbox" id="fi7" data-keep> <span>مفيش تصميم لو المطعم قفل والعميل في نص الـ <span class="en">checkout</span></span></label>
+        <div class="fi-ans" id="fi7a" hidden></div>
+        <label><input type="checkbox" id="fi8" data-keep> <span>الإجمالي ظاهر قبل زرار الطلب</span></label>
+        <div class="fi-ans" id="fi8a" hidden></div>
+      </div>
+    </div>
+    <button type="button" class="primary" data-reveal="fiAns">قارن بإجابتنا</button>
+    <div class="reveal" id="fiAns" hidden>
+      <span class="eyebrow">إجابتنا</span>
+      <div><span class="muted" style="font-size:.9rem">تطابقك مع إجابتنا</span><div class="score" id="fiScore">0 / 8</div></div>
+      <div class="callout"><b>S · <span class="en">States</span>:</b> الملف فيه شاشتين بس: الـ <span class="en">checkout</span> والنجاح. فين شاشة «الدفع فشل»؟ ودي بالظبط الأزمة اللي لسه مصلحينها.</div>
+      <div class="callout"><b>U · <span class="en">User</span>:</b> من غير زرار <span class="en">Apply</span>، العميل مش هيعرف الكود اتطبق ولا لأ، وهيدوس <span class="en">Place order</span> وهو مش متأكد من السعر.</div>
+      <div class="callout"><b>R · <span class="en">Requirements</span>:</b> الـ <span class="en">acceptance criteria</span> بتاعة <span class="en">STC Pay</span> فيها حالة «التطبيق مش متسطّب». مالهاش مكان في الـ <span class="en">design</span>، فهتتنسي في التنفيذ.</div>
+      <div class="callout"><b>E · <span class="en">Edge cases</span>:</b> المطعم قفل والعميل بيدفع. يحصل إيه؟ مفيش إجابة في الملف، فالـ <span class="en">developer</span> هيخترعها.</div>
+      <p>الـ <span class="en">design</span> الحلو بيوريك الـ <span class="en">happy path</span>. شغلك إنت تدوّر على الشاشات اللي مش موجودة.</p>
+    </div>
+
+    <h3>3) قائمة <span class="en">SURE</span> لأي <span class="en">design</span></h3>
+    <div class="tally">
+      <p class="muted" style="font-size:.92rem">علّم كل نقطة موجودة في الـ <span class="en">design</span> اللي قدامك.</p>
+      <div class="checks">
+        <label><input type="checkbox" id="sr1" data-keep> <span><b>S</b> فيه شاشة لكل حالة: فاضي، تحميل، نجاح، خطأ، ومن غير نت</span></label>
+        <label><input type="checkbox" id="sr2" data-keep> <span><b>S</b> فيه شكل للعميل الراجع، وبياناته المحفوظة جاهزة</span></label>
+        <label><input type="checkbox" id="sr3" data-keep> <span><b>U</b> كل زرار بيقول هيعمل إيه بالظبط</span></label>
+        <label><input type="checkbox" id="sr4" data-keep> <span><b>U</b> العميل يعرف هيدفع كام وليه قبل ما يدوس</span></label>
+        <label><input type="checkbox" id="sr5" data-keep> <span><b>R</b> كل <span class="en">acceptance criterion</span> في الـ <span class="en">stories</span> ليه مكان في الـ <span class="en">design</span></span></label>
+        <label><input type="checkbox" id="sr6" data-keep> <span><b>R</b> كل رسالة نظام (نجاح، خطأ، تحذير) مكتوبة بنصها</span></label>
+        <label><input type="checkbox" id="sr7" data-keep> <span><b>E</b> فيه تصميم لو حاجة اتغيرت في النص: المطعم قفل، السعر اتغير، النت قطع</span></label>
+        <label><input type="checkbox" id="sr8" data-keep> <span><b>E</b> لو فيه فلوس: العميل يعرف اتخصم منه ولا لأ</span></label>
+      </div>
+      <p class="muted" id="srNote" style="font-size:.92rem"></p>
+    </div>
+
+    <h3>4) جرّبنا الـ <span class="en">AI</span> على الشاشة الناقصة</h3>
+    <p class="muted">طلبنا من <span class="en">ChatGPT</span> (1 ديسمبر 2026) يكتب محتوى شاشة الخطأ لما الدفع بالكارت يفشل: العنوان، النص، والأزرار. ده اللي طلّعه في ثواني:</p>
+    <div class="aiscreen">
+      <span class="t">ما قدرنا نكمل عملية الدفع</span>
+      <span>عذراً، يبدو إن عملية الدفع ما تمت بنجاح. لا تشيل هم، تقدر تحاول مرة ثانية أو تختار طريقة دفع ثانية.</span>
+      <div class="btns"><span class="pri">إعادة المحاولة</span><span>تغيير طريقة الدفع</span><span>الرجوع للسلة</span></div>
+    </div>
+    <label class="field">إيه اللي ناقص في الشاشة دي؟
+      <textarea id="aiErr" rows="3" data-keep placeholder="بص عليها بعين العميل اللي لسه شايف رسالة من البنك."></textarea>
+    </label>
+    <button type="button" class="primary" data-reveal="aiErrAns">اعرض إجابتنا</button>
+    <div class="reveal" id="aiErrAns" hidden>
+      <span class="eyebrow">إجابتنا</span>
+      <p>الشاشة ماقالتش للعميل الفلوس اتخصمت ولا لأ، والزرار الأساسي «إعادة المحاولة». لو الفلوس اتخصمت فعلاً والعميل داس، هيدفع مرتين.</p>
+      <div class="callout"><b>والغريب:</b> الـ <span class="en">AI</span> نفسه كتب في ملاحظة تحت الشاشة «لو تم خصم المبلغ: اعرض رسالة مختلفة». يعني عارف الحالة، بس ماحطهاش في الشاشة. الـ <span class="en">AI</span> بيقترح، والـ <span class="en">PO</span> هو اللي يتأكد إن الاقتراح دخل الـ <span class="en">design</span> والـ <span class="en">acceptance criteria</span>.</div>
+      <h3>الشاشة محتاجة حالتين</h3>
+      <div class="aiscreen">
+        <span class="t">لم يتم الدفع، ولم يُخصم أي مبلغ</span>
+        <span>طلبك محفوظ. جرّب مرة ثانية أو اختر طريقة دفع أخرى.</span>
+        <div class="btns"><span class="pri">جرّب مرة ثانية</span><span>تغيير طريقة الدفع</span></div>
+      </div>
+      <div class="aiscreen">
+        <span class="t">نتأكد من الدفع</span>
+        <span>وصلنا رد غير واضح من البنك. لا تدفع مرة ثانية الآن، وسنبلغك خلال دقيقة. لو خُصم المبلغ ولم يكتمل الطلب، يرجع لحسابك تلقائياً.</span>
+        <div class="btns"><span class="pri">تتبّع حالة الدفع</span><span>تواصل مع الدعم</span></div>
+      </div>
+      <p class="muted" style="font-size:.88rem">«خلال دقيقة» ورجوع المبلغ تلقائياً قواعد من المحاكاة. في شغلك، اتأكد منها مع الـ <span class="en">Tech Lead</span> وبوابة الدفع قبل ما تكتبها للعميل.</p>
+    </div>
+
+    <h3>5) قرار سريع</h3>
+    <p class="muted">الـ <span class="en">QA</span> لقت <span class="en">bug</span>: الدفع بـ <span class="en">STC Pay</span> بيقع على موبايلات <span class="en">Samsung Galaxy A</span>، حوالي 10% من العملاء. الـ <span class="en">Tech Lead</span> بيقول فيه حلّين.</p>
+    <div class="choices c-gen" role="radiogroup" aria-label="اختيارك">
+      <span><input type="radio" name="dec2" id="dec2a" value="a" data-keep><label for="dec2a">1) نصلحه صح: 8 نقط</label></span>
+      <span><input type="radio" name="dec2" id="dec2b" value="b" data-keep><label for="dec2b">2) <span class="en">hack</span> سريع: نقطتين</label></span>
+    </div>
+    <label class="field">ليه؟
+      <textarea id="dec2why" rows="3" data-keep placeholder="مين بيدفع تمن الـ hack بعد شهر؟ ومين بيدفع تمن الانتظار النهارده؟"></textarea>
+    </label>
+    <p class="soon">🔒 إجابتنا تفتح هنا الأحد 6 ديسمبر مع v2.0، نهاية الموسم الأول.</p>
+    <a class="savelink" href="#save" data-save>احفظ تقدّمي وأكمل من جهاز آخر</a>
+  </section>
+
   <section aria-labelledby="coming">
     <h2 id="coming">ما القادم في الموسم الأول</h2>
     <ul class="next">
+      <li class="done"><span class="ver">v1.8</span><span class="what"><b>مراجعة التصميم بإطار <span class="en">SURE</span>، وتمرين «لاقي المشاكل»</b><span>صدر الثلاثاء 1 ديسمبر ✓</span></span></li>
+      <li class="done"><span class="ver">v1.7</span><span class="what"><b>إجابة قرار الأزمة، سجل القرارات، رسالة الأزمة، متتبع الأثر وقالب الـ <span class="en">Retro</span></b><span>صدر الثلاثاء 1 ديسمبر ✓</span></span></li>
       <li class="done"><span class="ver">v1.6</span><span class="what"><b>حاسبة <span class="en">RICE</span>، مخطط سعة الـ <span class="en">sprint</span> وكارت القرار</b><span>صدر الأربعاء 25 نوفمبر ✓</span></span></li>
       <li class="done"><span class="ver">v1.5</span><span class="what"><b>كتابة الـ <span class="en">Story</span> مع الذكاء الاصطناعي وقائمة مراجعة</b><span>صدر الأحد 22 نوفمبر ✓</span></span></li>
       <li class="done"><span class="ver">v1.4</span><span class="what"><b>تشريح الـ <span class="en">User Story</span> وقالب جاهز</b><span>صدر الأربعاء 18 نوفمبر ✓</span></span></li>
@@ -734,8 +943,6 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
       <li class="done"><span class="ver">v1.2</span><span class="what"><b>القرار الأول: الولاء أم الدفع؟ دافع عن اختيارك</b><span>صدر الأربعاء 18 نوفمبر ✓</span></span></li>
       <li class="done"><span class="ver">v1.1.1</span><span class="what"><b>رابط التقدّم: أكمل من أي جهاز</b><span>صدر الأحد 8 نوفمبر ✓</span></span></li>
       <li class="done"><span class="ver">v1.1</span><span class="what"><b>بنّاء الـ <span class="en">Problem Statement</span> وأمر التحليل بالذكاء الاصطناعي</b><span>صدر الأحد 8 نوفمبر ✓</span></span></li>
-      <li><span class="ver">v1.7</span><span class="what"><b>إجابة قرار الأزمة، سجل القرارات، رسالة الأزمة، متتبع الأثر وقالب الـ <span class="en">Retro</span></b><span>الأحد 29 نوفمبر</span></span></li>
-      <li><span class="ver">v1.8</span><span class="what"><b>مراجعة التصميم بإطار <span class="en">SURE</span></b><span>الأربعاء 2 ديسمبر</span></span></li>
       <li class="major"><span class="ver">v2.0</span><span class="what"><b>نهاية الموسم الأول: ملخص عملك والتسجيل للموسم الثاني</b><span>الأحد 6 ديسمبر</span></span></li>
     </ul>
   </section>
@@ -743,6 +950,10 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
   <section aria-labelledby="log">
     <h2 id="log">سجل الإصدارات</h2>
     <dl class="log">
+      <dt>v1.8</dt>
+      <dd>الثلاثاء 1 ديسمبر 2026: مراجعة التصميم بإطار <span class="en">SURE</span>، تمرين «لاقي المشاكل» في الـ <span class="en">wireframe</span>، قائمة <span class="en">SURE</span> من 8 نقاط، تجربة الـ <span class="en">AI</span> على شاشة الخطأ، وقرار <span class="en">bug</span> الـ <span class="en">Samsung</span>.</dd>
+      <dt>v1.7</dt>
+      <dd>الثلاثاء 1 ديسمبر 2026: إجابة قرار الأزمة، سجل القرارات، قالب رسالة الأزمة، متتبع الأثر، وقالب الـ <span class="en">Retro</span>.</dd>
       <dt>v1.6</dt>
       <dd>الأربعاء 25 نوفمبر 2026: كارت قرار الأزمة، حاسبة <span class="en">RICE</span>، ومخطط سعة الـ <span class="en">sprint</span>.</dd>
       <dt>v1.5</dt>
@@ -1248,6 +1459,85 @@ textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; 
   [].forEach.call(document.querySelectorAll('input[name="dec1"]'), function (el) { el.addEventListener('change', function () { once('exercise-1.3-decision', 'Exercise 1.3 decision picked'); }); });
   $('dec1why').addEventListener('input', function () { once('exercise-1.3-defended', 'Exercise 1.3 decision defended'); });
   var rb = $('riceCopy'); rb.addEventListener('click', function () { copy(riceText(rows()), rb, 'انسخ الترتيب'); once('exercise-1.3-rice-copied', 'RICE ranking copied'); });
+  refresh();
+})();
+</script>
+
+<script>
+// v1.7 and v1.8: decision log, incident message, impact tracker, retro, SURE review
+(function () {
+  function once(path, title) {
+    try { var k = 'akl-gc-' + path; if (localStorage.getItem(k)) return;
+      if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: path, title: title, event: true }); localStorage.setItem(k, '1'); } } catch (e) {}
+  }
+  function copy(txt, btn, label) {
+    function done() { btn.textContent = 'تم النسخ ✓'; setTimeout(function () { btn.textContent = label; }, 1800); }
+    try { navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = 'انسخ يدوياً'; }); } catch (e) { btn.textContent = 'انسخ يدوياً'; }
+  }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return ($(id).value || '').trim(); }
+  function fmt(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US'); }
+
+  var DL = [['Date', 'dlDate'], ['Decision', 'dlDec'], ['Context', 'dlCtx'], ['Options rejected', 'dlAlt'], ['Decided by', 'dlWho'], ['Informed', 'dlInf']];
+  function dlText() { return 'Decision log\n\n' + DL.map(function (r) { return r[0] + ': ' + (val(r[1]) || '…'); }).join('\n'); }
+  var IM = ['imWhat', 'imFix', 'imMove'];
+  function imText() { return IM.map(function (id) { return (val(id) || '…') + '.'; }).join('\n'); }
+  var RT = [['إيه اللي مشي كويس', 'rtGood'], ['إيه اللي ماشيش كويس', 'rtBad'], ['هنغيّر إيه (مين، وإمتى)', 'rtAct']];
+  function rtText() { return 'Retro\n\n' + RT.map(function (r) { return r[0] + ':\n' + (val(r[1]) || '…'); }).join('\n\n'); }
+  var FI = { 1: ['ok', 'مشكلة · S: مفيش شاشة خطأ في الملف أصلاً.'], 2: ['no', 'مش مشكلة: الزرار واضح ومكانه صح.'], 3: ['ok', 'مشكلة · U: العميل مش هيعرف الكود اتطبق.'], 4: ['no', 'مش مشكلة: العنوان واضح وقابل للتغيير.'], 5: ['ok', 'مشكلة · R: حالة مكتوبة في الـ AC ومالهاش مكان.'], 6: ['no', 'مش مشكلة: 4 اختيارات بس، والأيقونات واضحة.'], 7: ['ok', 'مشكلة · E: حالة واردة ومالهاش تصميم.'], 8: ['no', 'مش مشكلة: العميل شايف المبلغ قبل ما يطلب.'] };
+
+  function refresh() {
+    $('dlOut').textContent = dlText();
+    var o = $('imOut'); o.textContent = '';
+    IM.forEach(function (id, i) { var b = document.createElement('b'); b.textContent = val(id) || '…'; o.appendChild(b); o.appendChild(document.createTextNode(i < 2 ? '. ' : '.')); });
+    $('rtOut').textContent = rtText();
+    // impact tracker
+    var ul = $('itOut'); ul.textContent = ''; var good = 0, flat = 0, bad = 0, n = 0;
+    for (var i = 1; i <= 4; i++) {
+      var name = val('it' + i + 'n'), b = parseFloat($('it' + i + 'b').value), a = parseFloat($('it' + i + 'a').value), dir = $('it' + i + 'd').value;
+      if (!name || !isFinite(b) || !isFinite(a) || b === 0) continue;
+      n++;
+      var ch = (a - b) / Math.abs(b) * 100, better = dir === 'down' ? ch < 0 : ch > 0, cls, word;
+      if (Math.abs(ch) < 5) { cls = 'flat'; word = 'مااتحركش تقريباً'; flat++; }
+      else if (better) { cls = 'up'; word = 'اتحسّن'; good++; }
+      else { cls = 'down'; word = 'اتأخر'; bad++; }
+      var li = document.createElement('li');
+      var s1 = document.createElement('span'); s1.className = cls; s1.textContent = word + ' ';
+      li.appendChild(s1);
+      li.appendChild(document.createTextNode(name + ': ' + fmt(b) + ' ← ' + fmt(a) + ' (' + (ch > 0 ? '+' : '') + fmt(ch) + '%)'));
+      ul.appendChild(li);
+    }
+    $('itNote').textContent = n === 0 ? 'حط رقم قبل وبعد عشان تشوف الأثر.' : good + ' اتحسّن، ' + flat + ' مااتحركش، ' + bad + ' اتأخر. ده اللي تعرضه في الـ Sprint Review، مش عدد الـ stories.';
+    // find the issues
+    var shown = !$('fiAns').hidden, match = 0;
+    for (var j = 1; j <= 8; j++) {
+      var picked = $('fi' + j).checked, isIssue = FI[j][0] === 'ok', el = $('fi' + j + 'a');
+      if (picked === isIssue) match++;
+      el.hidden = !shown; el.textContent = '';
+      if (shown) { var bb = document.createElement('b'); bb.className = picked === isIssue ? 'ok' : 'no'; bb.textContent = (picked === isIssue ? '✓ ' : '✗ '); el.appendChild(bb); el.appendChild(document.createTextNode(FI[j][1])); }
+    }
+    $('fiScore').textContent = match + ' / 8';
+    // SURE checklist
+    var c = 0; for (var k = 1; k <= 8; k++) if ($('sr' + k).checked) c++;
+    $('srNote').textContent = c === 0 ? 'جرّبها على أي design قدامك: كام نقطة فيه؟' : c < 6 ? c + ' من 8. ارجع للـ designer بالناقص قبل الـ high-fidelity.' : c < 8 ? c + ' من 8. قريب، كمّل الناقص.' : '8 من 8. جاهز للـ high-fidelity.';
+  }
+
+  var inputs = [].concat(DL.map(function (r) { return r[1]; }), IM, RT.map(function (r) { return r[1]; }));
+  for (var i = 1; i <= 4; i++) inputs.push('it' + i + 'n', 'it' + i + 'b', 'it' + i + 'a');
+  inputs.forEach(function (id) { $(id).addEventListener('input', function () { refresh(); once('exercise-1.4-start', 'Exercise 1.4 started'); }); });
+  for (var m = 1; m <= 4; m++) $('it' + m + 'd').addEventListener('change', refresh);
+  for (var f = 1; f <= 8; f++) {
+    $('fi' + f).addEventListener('change', function () { refresh(); once('exercise-2.1-start', 'Exercise 2.1 started'); });
+    $('sr' + f).addEventListener('change', function () { refresh(); once('exercise-2.1-checklist', 'Exercise 2.1 SURE checklist used'); });
+  }
+  var rv = document.querySelector('[data-reveal="fiAns"]'); if (rv) rv.addEventListener('click', function () { setTimeout(refresh, 0); once('exercise-2.1-complete', 'Exercise 2.1 answer revealed'); });
+  var r1 = document.querySelector('[data-reveal="dec1ans"]'); if (r1) r1.addEventListener('click', function () { once('exercise-1.3-complete', 'Exercise 1.3 answer revealed'); });
+  var r2 = document.querySelector('[data-reveal="aiErrAns"]'); if (r2) r2.addEventListener('click', function () { once('exercise-2.2-complete', 'Exercise 2.2 AI error screen revealed'); });
+  $('aiErr').addEventListener('input', function () { once('exercise-2.2-start', 'Exercise 2.2 started'); });
+  [].forEach.call(document.querySelectorAll('input[name="dec2"]'), function (el) { el.addEventListener('change', function () { once('exercise-2.3-decision', 'Exercise 2.3 decision picked'); }); });
+  var b1 = $('dlCopy'); b1.addEventListener('click', function () { copy(dlText(), b1, 'انسخ السجل'); once('exercise-1.4-log-copied', 'Decision log copied'); });
+  var b2 = $('imCopy'); b2.addEventListener('click', function () { copy(imText(), b2, 'انسخ الرسالة'); once('exercise-1.4-incident-copied', 'Incident message copied'); });
+  var b3 = $('rtCopy'); b3.addEventListener('click', function () { copy(rtText(), b3, 'انسخ الـ Retro'); once('exercise-1.4-retro-copied', 'Retro copied'); });
   refresh();
 })();
 </script>
